@@ -1,16 +1,26 @@
 
 export const animation = () => {
 
-    gsap.registerPlugin(ScrollTrigger);
+    const mobile = window.matchMedia('(max-width: 1023.98px)');
+    const wide = window.matchMedia('(min-width: 1440px)');
+    const logos = document.querySelectorAll('.header__logo');
+    const headerLogo = document.querySelector('.header .header__logo');
+    const smallHeader = headerLogo?.closest('.header_sm');
+    const triggers = [];
+    let hasGsap = false;
 
+    function syncHeader() {
+        if (!headerLogo || (!mobile.matches && hasGsap)) return;
+
+        const maxScroll = wide.matches ? 80 : 50;
+        headerLogo.classList.toggle('at-top', window.scrollY <= 0);
+        headerLogo.classList.toggle('clip-logo', window.scrollY >= (smallHeader ? maxScroll / 3 : maxScroll));
+    }
 
     function initAnimation(logo) {
-        if (!logo) return;
-
-        const isSmallScreen = window.innerWidth < 1440;
         const hasParentSm = !!logo.closest('.header_sm');
 
-        const maxScroll = isSmallScreen ? 50 : 80;
+        const maxScroll = wide.matches ? 80 : 50;
         const popup = logo.closest('.popup');
         const scroller = popup ? popup : window;
 
@@ -20,9 +30,9 @@ export const animation = () => {
         gsap.set(logo, { scale: 1 });
         gsap.set(logoCurrent, { autoAlpha: 1 });
 
-        const scaleReductionFactor = isSmallScreen ? 0 : 0.465;
+        const scaleReductionFactor = wide.matches ? 0.465 : 0;
 
-        ScrollTrigger.create({
+        triggers.push(ScrollTrigger.create({
             trigger: logo,
             scroller: scroller,
             start: 0,
@@ -42,9 +52,9 @@ export const animation = () => {
             onLeaveBack: () => {
                 logo.classList.remove('init-animation');
             }
-        });
+        }));
 
-        ScrollTrigger.create({
+        triggers.push(ScrollTrigger.create({
             trigger: logo,
             scroller: scroller,
             start: hasParentSm ? 0 : 3 * oneThirdScroll,
@@ -72,9 +82,9 @@ export const animation = () => {
                 }, 0)
 
             }
-        });
+        }));
 
-        ScrollTrigger.create({
+        triggers.push(ScrollTrigger.create({
             trigger: logo,
             scroller: scroller,
             start: maxScroll,
@@ -91,20 +101,40 @@ export const animation = () => {
                     duration: 0
                 });
             }
-        });
+        }));
     }
 
 
-    document.querySelectorAll('.header__logo').forEach(logo => {
-        initAnimation(logo);
-    });
-
-    window.addEventListener('resize', function () {
-        ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-
-        document.querySelectorAll('.header__logo').forEach(logo => {
-            logo.classList.remove('clip-logo');
-            initAnimation(logo);
+    function setup() {
+        triggers.splice(0).forEach(trigger => trigger.kill());
+        logos.forEach(logo => {
+            logo.classList.remove('clip-logo', 'init-animation', 'at-top');
+            if (mobile.matches && logo === headerLogo) {
+                logo.style.removeProperty('transform');
+                const current = logo.querySelector('.header__logo-current');
+                current?.style.removeProperty('opacity');
+                current?.style.removeProperty('visibility');
+                return;
+            }
+            if (hasGsap) initAnimation(logo);
         });
-    });
+        syncHeader();
+    }
+
+    function enableGsap() {
+        if (!window.gsap || !window.ScrollTrigger) return;
+        gsap.registerPlugin(ScrollTrigger);
+        hasGsap = true;
+        setup();
+    }
+
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+    window.addEventListener('pageshow', syncHeader);
+    // Скрытие адресной строки на телефоне меняет высоту, но не режим логотипа.
+    mobile.addEventListener('change', setup);
+    wide.addEventListener('change', setup);
+
+    enableGsap();
+    if (!hasGsap) window.addEventListener('load', enableGsap, { once: true });
 };

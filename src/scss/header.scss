@@ -16,9 +16,6 @@
 		.header__logo {
 			&.clip-logo {
 				clip-path: polygon(0 0, 12% 0, 12% 100%, 0% 100%);
-				@media (max-width: $md5) {
-					clip-path: none;
-				}
 			}
 		}
 	}
@@ -113,6 +110,15 @@
 		}
 	}
 	// .header__logo
+	// До запуска скриптов оставляем только КСМ и сужаем область ссылки.
+	@media (max-width: $md4) {
+		.header__logo:not(.at-top):not(.visible) {
+			clip-path: inset(0 88% 0 0);
+			.header__logo-current {
+				display: none;
+			}
+		}
+	}
 	&__logo {
 		position: relative;
 		z-index: 16;

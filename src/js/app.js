@@ -6,11 +6,12 @@ import { Datepicker } from './modules/datepicker.js';
 import initMap from './modules/map.js';
 import { Cart } from './modules/cart.js';
 
+document.addEventListener('DOMContentLoaded', devFunctions.animation);
 document.addEventListener('DOMContentLoaded', () => {
+    const fixedHeader = document.querySelector('.header-fixed');
+    const staticHeader = document.querySelector('.header-static');
+    const logo = document.querySelector('.header .header__logo');
 
-    waitForGsapAndRun(() => {
-        devFunctions.animation();
-    });
     devFunctions.OS();
     devFunctions.isWebp();
     devFunctions.checkEmptyInputs();
@@ -21,22 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
     devFunctions.formSubmit();
     devFunctions.inputFiles();
     devFunctions.initPropEllipsis()
-
-    function waitForGsapAndRun(callback, interval = 50, timeout = 5000) {
-        let waited = 0;
-        const timer = setInterval(() => {
-            if (window.gsap && window.ScrollTrigger) {
-                clearInterval(timer);
-                callback();
-            } else if (waited > timeout) {
-                clearInterval(timer);
-                console.error('GSAP или ScrollTrigger не загрузились за время ожидания');
-            }
-            waited += interval;
-        }, interval);
-    }
-
-
 
     if (document.getElementById('map')) {
         initMap()
@@ -323,9 +308,9 @@ document.addEventListener('DOMContentLoaded', () => {
         })
     }
 
-    if (document.querySelector('.header__logo')) {
+    if (fixedHeader && staticHeader && logo) {
 
-        document.querySelector('.header__logo').addEventListener('mouseenter', (e) => {
+        logo.addEventListener('mouseenter', (e) => {
             if (scrollY > document.querySelector('.header').offsetHeight) {
                 getFixedMenu()
             }
@@ -336,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 getFixedMenu()
             }
         })
-        document.querySelector('.header-fixed').addEventListener('mouseleave', (e) => {
+        fixedHeader.addEventListener('mouseleave', (e) => {
             removeFixedMenu()
         });
 
@@ -353,18 +338,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function getFixedMenu() {
-        let logo = document.querySelector('.header__logo');
-        if (logo.classList.contains('clip-logo')) {
-            document.querySelector('.header-fixed').classList.add('visible');
-            document.querySelector('.header-static').classList.add('hide');
+        if (fixedHeader && staticHeader && logo?.classList.contains('clip-logo')) {
+            fixedHeader.classList.add('visible');
+            staticHeader.classList.add('hide');
             logo.classList.add('visible');
         }
     }
 
     function removeFixedMenu() {
-        document.querySelector('.header-fixed').classList.remove('visible');
-        document.querySelector('.header-static').classList.remove('hide');
-        document.querySelector('.header__logo').classList.remove('visible');
+        fixedHeader?.classList.remove('visible');
+        staticHeader?.classList.remove('hide');
+        logo?.classList.remove('visible');
     }
 
     // disable form submit

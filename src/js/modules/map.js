@@ -24,7 +24,17 @@ function initMap() {
         myMap.controls.remove('routeEditor');
     }
 
-    ymaps.ready(init);
+    if (window.ymaps) {
+        window.ymaps.ready(init);
+        return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://api-maps.yandex.ru/2.0/?load=package.standard,package.geoObjects&lang=ru-RU';
+    script.async = true;
+    script.onload = () => window.ymaps?.ready(init);
+    script.onerror = () => console.warn('Не удалось загрузить Яндекс Карты');
+    document.head.appendChild(script);
 }
 
 export default initMap;
