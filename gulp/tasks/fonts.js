@@ -50,59 +50,29 @@ export const copyWoff = () => {
         .pipe(app.gulp.dest(`${app.path.build.fonts}`));
 };
 
-export const fontsStyle = () => {
-    let fontsFile = `${app.path.srcFolder}/scss/fonts.scss`;
-
-    // Проверяем наличие папки с шрифтами
-    fs.readdir(app.path.build.fonts, function (err, fontsFiles) {
-        if (fontsFiles) {
-            // Если файл существует, удаляем его
-            if (fs.existsSync(fontsFile)) {
-                fs.unlinkSync(fontsFile);
-                console.log("Файл scss/fonts.scss актуализирован");
-            } else {
-                console.log("Файл scss/fonts.scss создан");
-            }
-
-            // Создаем новый файл
-            fs.writeFile(fontsFile, "", cb);
-            let newFileOnly;
-
-            for (let i = 0; i < fontsFiles.length; i++) {
-                let fontFileName = fontsFiles[i].split(".")[0];
-                if (newFileOnly !== fontFileName) {
-                    let fontName = fontFileName.split("-")[0] ? fontFileName.split("-")[0] : fontFileName;
-                    let fontWeight = fontFileName.split("-")[1] ? fontFileName.split("-")[1] : fontFileName;
-
-                    switch (fontWeight.toLowerCase()) {
-                        case "thin": fontWeight = 100; break;
-                        case "extralight": fontWeight = 200; break;
-                        case "light": fontWeight = 300; break;
-                        case "book": fontWeight = 350; break;
-                        case "medium": fontWeight = 500; break;
-                        case "semibold":
-                        case "demi": fontWeight = 600; break;
-                        case "bold": fontWeight = 700; break;
-                        case "extrabold":
-                        case "heavy": fontWeight = 800; break;
-                        case "black": fontWeight = 900; break;
-                        default: fontWeight = 400; break;
-                    }
-
-                    fs.appendFile(fontsFile,
-                        `@font-face {
-                            font-family: '${fontName}';
-                            font-display: swap;
-                            src: url("../fonts/${fontFileName}.woff2") format("woff2"), url("../fonts/${fontFileName}.woff") format("woff");
-                            font-weight: ${fontWeight};
-                            font-style: normal;
-                        }\r\n`, cb);
-                    newFileOnly = fontFileName;
-                }
-            }
-        }
-    });
-
-    return app.gulp.src(`${app.path.srcFolder}`);
-    function cb() { }
-};
+export async function fontsStyle() {
+    const source = app.path.srcFolder + "/fonts";
+    const names = (await fs.promises.readdir(source))
+        .filter(file => /\.(ttf|woff2?)$/i.test(file))
+        .map(file => file.replace(/\.[^.]+$/, ""));
+    const order = ["icons", "KSM-Bold", "KSM-Regular", "KSM-Medium"];
+    const weights = { thin: 100, extralight: 200, light: 300, book: 350,
+        medium: 500, semibold: 600, demi: 600, bold: 700, extrabold: 800, heavy: 800, black: 900 };
+    const priority = name => order.includes(name) ? order.indexOf(name) : order.length;
+    const css = [...new Set(names)].sort((a,b) => priority(a) - priority(b) || a.localeCompare(b))
+        .map(name => {
+            const [family, weight = "regular"] = name.split("-");
+            const urls = ["woff2", "woff"].filter(ext => fs.existsSync(app.path.build.fonts + name + "." + ext))
+                .map(ext => `url("../fonts/${name}.${ext}") format("${ext}")`);
+            return `@font-face {
+    font-family: '${family}';
+    font-display: swap;
+    src: ${urls.join(", ")};
+    font-weight: ${weights[weight.toLowerCase()] || 400};
+    font-style: normal;
+}
+`;
+        }).join("");
+    const file = app.path.srcFolder + "/scss/fonts.scss";
+    if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== css) await fs.promises.writeFile(file, css);
+}

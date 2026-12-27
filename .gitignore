@@ -1,3 +1,18 @@
 /node_modules
 /.vscode
 ftp-deploy-config.js
+
+*.log
+/export.tar.gz
+/KSM.zip
+.env
+.env.*
+!.env.example
+# Production SMTP credentials in the downloaded Bitrix bootstrap
+/local/php_interface/init.php
+/crone/crone.zip
+/.htaccess.restore
+/bitrix/
+/upload/
+/.htaccess
+/robots.txt

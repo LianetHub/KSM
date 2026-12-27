@@ -1,13 +1,15 @@
 import * as nodePath from 'path';
 const rootFolder = nodePath.basename(nodePath.resolve());
-
-const buildFolder = `./${rootFolder}`;
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+const archiveDir = process.argv.includes("deployZIP")
+    ? mkdtempSync(nodePath.join(tmpdir(), "ksm-assets-")).replaceAll("\\", "/")
+    : null;
+const buildFolder = archiveDir || ".";
 const srcFolder = `./src`;
-
 export const path = {
 	build: {
 		files: `${buildFolder}/files/`,
-		html: `${buildFolder}/`,
 		css: `${buildFolder}/css/`,
 		cssLibs: `${buildFolder}/css/libs/`,
 		normalize: `${buildFolder}/css/`,
@@ -18,11 +20,9 @@ export const path = {
 		favicon: `${buildFolder}/`,
 		fonts: `${buildFolder}/fonts/`,
 		json: `${buildFolder}/json/`,
-		php: `${buildFolder}/`,
 	},
 	src: {
 		files: `${srcFolder}/files/**/*.*`,
-		html: `${srcFolder}/*.html`,
 		scss: `${srcFolder}/scss/style.scss`,
 		cssLibs: `${srcFolder}/scss/libs/**/*.*`,
 		normalize: `${srcFolder}/scss/reset.scss`,
@@ -31,24 +31,20 @@ export const path = {
 		jsLibs: `${srcFolder}/js/libs/**/*.*`,
 		jsChunks: `${srcFolder}/js/chunks/**/*.*`,
 		images: `${srcFolder}/img/**/*.{jpg,jpeg,png,gif,webp}`,
-		svg: `${srcFolder}/img/**/*.svg`,
+		raster: `${srcFolder}/img/**/*.{jpg,jpeg,png,gif}`,
+        svg: `${srcFolder}/img/**/*.svg`,
 		json: `${srcFolder}/json/*.*`,
-		php: `${srcFolder}/*.php`,
 	},
 	watch: {
+        php: ["**/*.php", "!{node_modules,vendor,bitrix,upload,tfpdf}/**"],
 		files: `${srcFolder}/files/**/*.*`,
-		html: `${srcFolder}/**/*.html`,
 		scss: `${srcFolder}/scss/**/*.scss`,
 		normalize: `${srcFolder}/scss/reset.scss`,
-		js: `${srcFolder}/js/**/*.js`,
+		js: `${srcFolder}/js/**/*.*`,
 		images: `${srcFolder}/img/**/*.{jpg,jpeg,png,svg,gif,ico,webp}`,
 		json: `${srcFolder}/json/*.*`,
 		fonts: `${srcFolder}/fonts/*.{ttf,otf,woff,woff2}`,
-		php: `${srcFolder}/**/*.php`,
-
 	},
-	clean: buildFolder,
 	srcFolder: srcFolder,
-	rootFolder: rootFolder,
-	ftp: ``
+	rootFolder, archiveDir,
 }

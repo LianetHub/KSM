@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="2026-03-16 21:56">
+	<shop>
+		<name>tdksm.ru</name>
+		<company>tdksm.ru</company>
+		<url>https://tdksm.ru</url>
+		<platform>1C-Bitrix</platform>
+		<currencies>
+			<currency id="RUB" rate="1"/>
+		</currencies>
+		<categories>
+			<category id="83">Облицовочный кирпич</category>
+		</categories>
+		<offers>
+		<offer id="11067" available="true">
+			<url>
+			  https://tdkcm.ru/materials/product/kirpich_klinkernyy_bkz_monblan_18_1/
+			</url>
+			<price>128</price>
+			<currencyId>RUB</currencyId>
+			<categoryId>83</categoryId>
+			<picture>
+			  https://tdkcm.ru/upload/iblock/b07/h4s9809rqiuti6wnkyqza537lghf2bru.jpg
+			</picture>
+			<vendor>Богандинский</vendor>
+			<vendorCode>06384</vendorCode>
+			<name>Кирпич клинкерный БКЗ Монблан-18/1</name>
+			<description/>
+			<sales_notes/>
+			<country_of_origin>Россия</country_of_origin>
+			<param name="Цвет"/>
+			</offer>
+			<offer id="5723" available="true">
+			<url>
+			  https://tdkcm.ru/materials/product/kirpich_klinkernyy_lsr_0_71nf_reykyavik_glyantsevyy/
+			</url>
+			<price>83.9</price>
+			<currencyId>RUB</currencyId>
+			<categoryId>83</categoryId>
+			<picture>
+			  https://tdkcm.ru/upload/iblock/ef1/4qa2e441b0ul2jp7phokxpfc47c4xxev.jpg
+			</picture>
+			<vendor>ЛСР</vendor>
+			<vendorCode>05523</vendorCode>
+			<name>Кирпич клинкерный ЛСР 0,71НФ Рейкьявик глянцевый</name>
+			<description>
+			 Клинкерный кирпич ЛСР 0,71НФ — идеальное решение для строительства и отделки. Произведенный из глины и обожженный при высоких температурах, он обладает уникальными характеристиками: прочностью, долговечностью, устойчивостью к воздействию влаги и морозов. Разнообразие форм, размеров и цветов клинкерного кирпича позволяет воплотить любые архитектурные проекты и дизайнерские идеи. Выбирая клинкерный кирпич, вы выбираете качество, надежность и эстетику на многие десятилетия.
+			</description>
+			<sales_notes/>
+			<country_of_origin>Россия</country_of_origin>
+			<param name="Цвет">Черный</param>
+			</offer>
+			<offer id="6018" available="true">
+			<url>
+			  https://tdkcm.ru/materials/product/kirpich_klinkernyy_lsr_0_71nf_bryugge/
+			</url>
+			<price>62.90</price>
+			<currencyId>RUB</currencyId>
+			<categoryId>83</categoryId>
+			<picture>
+			  https://tdkcm.ru/upload/iblock/7ce/8w5wfgdcd42zi86w8qz62iqcyzpwcq9e.jpg
+			</picture>
+			<vendor>ЛСР</vendor>
+			<vendorCode>03812</vendorCode>
+			<name>Кирпич клинкерный ЛСР 0,71НФ Брюгге</name>
+			<description>
+			Клинкерный кирпич ЛСР 0,71НФ — идеальное решение для строительства и отделки. Произведенный из глины и обожженный при высоких температурах, он обладает уникальными характеристиками: прочностью, долговечностью, устойчивостью к воздействию влаги и морозов. Разнообразие форм, размеров и цветов клинкерного кирпича позволяет воплотить любые архитектурные проекты и дизайнерские идеи. Выбирая клинкерный кирпич, вы выбираете качество, надежность и эстетику на многие десятилетия.
+			</description>
+			<sales_notes/>
+			<country_of_origin>Россия</country_of_origin>
+			<param name="Цвет">Красный</param>
+			</offer>
+			<offer id="8104" available="true">
+			<url>
+			  https://tdkcm.ru/materials/product/kirpich_klinkernyy_edelhaus_0_7nf_kyeln/
+			</url>
+			<price>103.94</price>
+			<currencyId>RUB</currencyId>
+			<categoryId>83</categoryId>
+			<picture>
+			  https://tdkcm.ru/upload/iblock/376/l5go23cwlfrihlhmtrwcbo9l88gjg0o0.jpg
+			</picture>
+			<vendor>Edelhaus</vendor>
+			<vendorCode>03746</vendorCode>
+			<name>Кирпич клинкерный Edelhaus 0,7НФ Кёльн</name>
+			<description>
+			Кирпич клинкерный EDELHAUS — это идеальное решение для создания уникального и стильного фасада вашего дома. Благодаря высокому качеству материала и современному дизайну, кирпич EDELHAUS придает зданию элегантность и изысканность. Его прочность и устойчивость к внешним воздействиям обеспечивают долговечность конструкции. Теплые оттенки и текстура кирпича EDELHAUS создадут уютную атмосферу и добавят шарма вашему дому. Выбирая кирпич EDELHAUS, вы делаете правильный выбор в пользу качества, стиля и надежности вашего дома. Отразите свою индивидуальность с кирпичом EDELHAUS.
+			</description>
+			<sales_notes/>
+			<country_of_origin>Россия</country_of_origin>
+			<param name="Цвет">Красный</param>
+			</offer>
+			<offer id="10683" available="true">
+			<url>
+			  https://tdkcm.ru/materials/product/kirpich_ruchnoy_formovki_tandem_0_5_wdf_sheremetevo_w040_2/
+			</url>
+			<price>59.03</price>
+			<currencyId>RUB</currencyId>
+			<categoryId>83</categoryId>
+			<picture>
+			  https://tdkcm.ru/upload/iblock/766/1t2t1ebx5bd9wenc24ishyj0wzlyatbx.jpg
+			</picture>
+			<vendor>Тандем</vendor>
+			<vendorCode>06072</vendorCode>
+			<name>Кирпич ручной формовки Тандем 0,5 WDF Шереметьево W040/2</name>
+			<description/>
+			<sales_notes/>
+			<country_of_origin>Россия</country_of_origin>
+			<param name="Цвет">Красный</param>
+			</offer>
+			<offer id="10681" available="true">
+			<url>
+			  https://tdkcm.ru/materials/product/kirpich_ruchnoy_formovki_tandem_0_5_wdf_kryekshino_w163_2/
+			</url>
+			<price>81.96</price>
+			<currencyId>RUB</currencyId>
+			<categoryId>83</categoryId>
+			<picture>
+			  https://tdkcm.ru/upload/iblock/5e9/yx820zrxe0167ebjl0igcwa8inazbg7e.jpg
+			</picture>
+			<vendor>Тандем</vendor>
+			<vendorCode>06070</vendorCode>
+			<name>Кирпич ручной формовки Тандем 0,5 WDF Крёкшино W163/2</name>
+			<description/>
+			<sales_notes/>
+			<country_of_origin>Россия</country_of_origin>
+			<param name="Цвет">Серый</param>
+			</offer>
+			<offer id="10639" available="true">
+			<url>
+			  https://tdkcm.ru/materials/product/kirpich_ruchnoy_formovki_tandem_wdf_beryezovo_w154/
+			</url>
+			<price>147.99</price>
+			<currencyId>RUB</currencyId>
+			<categoryId>83</categoryId>
+			<picture>
+			  https://tdkcm.ru/upload/iblock/2f5/py9jxqr07cq68tfqo766vnrj0g06dyzy.jpg
+			</picture>
+			<vendor>Тандем</vendor>
+			<vendorCode>06026</vendorCode>
+			<name>Кирпич ручной формовки Тандем WDF Берёзово W154</name>
+			<description/>
+			<sales_notes/>
+			<country_of_origin>Россия</country_of_origin>
+			<param name="Цвет">Серый</param>
+			</offer>
+			<offer id="10662" available="true">
+			<url>
+			  https://tdkcm.ru/materials/product/kirpich_ruchnoy_formovki_tandem_wdf_morozovo_w124/
+			</url>
+			<price>150.76</price>
+			<currencyId>RUB</currencyId>
+			<categoryId>83</categoryId>
+			<picture>
+			  https://tdkcm.ru/upload/iblock/313/86whf262crj0p3rigl0b3tm8co4aq68k.jpg
+			</picture>
+			<vendor>Тандем</vendor>
+			<vendorCode>06050</vendorCode>
+			<name>Кирпич ручной формовки Тандем WDF Морозово W124</name>
+			<description/>
+			<sales_notes/>
+			<country_of_origin>Россия</country_of_origin>
+			<param name="Цвет">Черный</param>
+			</offer>
+			<offer id="10703" available="true">
+			<url>
+			  https://tdkcm.ru/materials/product/kirpich_klinkernyy_tandem_rigel_viktoriya_mn010/
+			</url>
+			<price>184.11</price>
+			<currencyId>RUB</currencyId>
+			<categoryId>83</categoryId>
+			<picture>
+			  https://tdkcm.ru/upload/iblock/5b0/v4mgatqxavv4tautlbql04qnlywsq4th.jpg
+			</picture>
+			<vendor>Тандем</vendor>
+			<vendorCode>06094</vendorCode>
+			<name>Кирпич клинкерный Тандем Ригель Викторiя MN010</name>
+			<description/>
+			<sales_notes/>
+			<country_of_origin>Россия</country_of_origin>
+			<param name="Цвет">Красный</param>
+			</offer>
+			<offer id="10819" available="true">
+			<url>
+			  https://tdkcm.ru/materials/product/kirpich_ruchnoy_formovki_ost_klinker_rigel_solar/
+			</url>
+			<price>276</price>
+			<currencyId>RUB</currencyId>
+			<categoryId>83</categoryId>
+			<picture>
+			  https://tdkcm.ru/upload/iblock/5c6/j9an9m8z3318o8jmfogy0fcl0xgdb4hj.jpg
+			</picture>
+			<vendor>ОСТ Клинкер</vendor>
+			<vendorCode>06258</vendorCode>
+			<name>Кирпич ручной формовки Ост Клинкер Ригель Solar</name>
+			<description/>
+			<sales_notes/>
+			<country_of_origin>Россия</country_of_origin>
+			<param name="Цвет">Желтый</param>
+			</offer>
+		</offers>
+	</shop>
+</yml_catalog>
